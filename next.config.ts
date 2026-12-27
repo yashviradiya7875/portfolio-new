@@ -1,0 +1,33 @@
+import type { NextConfig } from "next";
+
+const config: NextConfig = {
+  poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 85],
+  },
+  async headers() {
+    return [
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "Referrer-Policy", value: "same-origin" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ];
+  },
+  // The previous static site lived at these paths. Keep inbound links working.
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/portfolio.html", destination: "/#work", permanent: true },
+      { source: "/service.html", destination: "/#craft", permanent: true },
+      { source: "/contact.html", destination: "/#contact", permanent: true },
+    ];
+  },
+};
+
+export default config;

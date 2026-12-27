@@ -1,0 +1,980 @@
+{
+  "site": {
+    "name": "Yash Viradiya",
+    "role": "Creative Developer / Digital Builder",
+    "jobTitle": "Creative Developer",
+    "location": "Gujarat, India",
+    "email": "yashviradiya02@gmail.com",
+    "loader": "Turning ideas into interfaces"
+  },
+  "socials": [
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/yash-viradiya-393552279/"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/yashviradiya7875"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/yash__patel_7875/"
+    },
+    {
+      "label": "Photography",
+      "href": "https://www.instagram.com/frame.by.yash/"
+    }
+  ],
+  "search": {
+    "title": "Yash Viradiya — Creative Developer & Digital Builder",
+    "description": "I’m Yash Viradiya, a creative developer and designer-minded builder exploring the intersection of design, technology, and digital products.",
+    "url": "https://yashviradiya.com",
+    "image": {
+      "src": "/media/share.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "I see possibilities. Portrait of Yash Viradiya, creative developer and digital builder."
+    }
+  },
+  "menu": {
+    "mindset": "My Mind",
+    "work": "My Work",
+    "craft": "My Craft",
+    "world": "My World",
+    "next": "What’s Next",
+    "contact": "Let’s Talk"
+  },
+  "chapters": {
+    "intro": "The Introduction",
+    "mindset": "The Mindset",
+    "work": "Selected Works",
+    "craft": "The Craft",
+    "journey": "The Journey",
+    "world": "Beyond the Screen",
+    "next": "What’s Next",
+    "contact": "The Final Scene"
+  },
+  "hero": {
+    "quiet": "Some people see screens.",
+    "title": "I see\npossibilities.",
+    "name": "I’m Yash Viradiya.",
+    "intro": "A creative developer, designer-minded thinker, and builder.",
+    "link": "Explore My Universe"
+  },
+  "mindset": {
+    "title": "Curiosity is my favourite technology.",
+    "question": "I’ve always been interested in how things work, but more importantly, how they could work better.",
+    "text": [
+      "A visual detail can make me curious about an entire interface. A small interaction can inspire a completely new experience. And an everyday problem can become the beginning of a product.",
+      "I enjoy moving between different worlds: design, development, branding, systems, and product ideas.",
+      "I don’t like limiting creativity to a single discipline."
+    ],
+    "statements": [
+      {
+        "act": "I observe",
+        "rest": "before I create."
+      },
+      {
+        "act": "I question",
+        "rest": "before I accept."
+      },
+      {
+        "act": "I experiment",
+        "rest": "before I settle."
+      }
+    ],
+    "finale": "I build until the idea feels right."
+  },
+  "works": {
+    "quiet": "Enough about ideas.",
+    "title": "Here’s what I’ve made.",
+    "text": [
+      "I believe the best way to understand someone’s thinking is to experience what they’ve created.",
+      "From interactive interfaces and complex web applications to brand experiences and digital products, every project has taught me something new."
+    ]
+  },
+  "projects": [
+    {
+      "title": "Nyon Elegance",
+      "hidden": false,
+      "category": "Website / Architecture & Interiors",
+      "summary": "A dark, quiet website for a studio that designs villas, interiors and bespoke furniture.",
+      "cover": {
+        "src": "/media/nyon.webp",
+        "width": 791,
+        "height": 788,
+        "alt": "Nyon Elegance website on a tablet and a phone, dark interface with a photograph of a curved building"
+      },
+      "background": "#e8f1f5",
+      "year": "",
+      "contribution": "",
+      "technologies": [],
+      "url": "",
+      "story": [
+        {
+          "heading": "Background and challenge",
+          "text": [
+            "Nyon Elegance works across villas in Rajkot and Morbi, interiors and bespoke modular furniture. The website has to introduce all of it to people who judge a design studio by how its own things look."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Concept and direction",
+          "text": [
+            "Charcoal instead of gallery white, with thin type, hairline dividers and one warm accent. The buildings supply the colour, and everything else steps back."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Design exploration",
+          "text": [
+            "Architecture leads, a short statement follows, then two figures and the services. On a phone the same order becomes a single calm column rather than a squeezed desktop page."
+          ],
+          "image": null
+        }
+      ],
+      "gallery": [],
+      "slug": "nyon-elegance"
+    },
+    {
+      "title": "Fact Trading Co.",
+      "hidden": false,
+      "category": "Website / Ceramic Raw Materials",
+      "summary": "Clay, stone and quarries, presented with the clarity of an editorial page.",
+      "cover": {
+        "src": "/media/fact-phones.webp",
+        "width": 789,
+        "height": 791,
+        "alt": "Two phones showing the About Us and Core Values pages of the Fact Trading Co. website"
+      },
+      "background": "#2b2f31",
+      "year": "",
+      "contribution": "",
+      "technologies": [],
+      "url": "",
+      "story": [
+        {
+          "heading": "Background and challenge",
+          "text": [
+            "Fact Trading Co. was established in 1995 in Morbi, Gujarat, and supplies raw materials to ceramic tile and sanitary ware manufacturers. It is a business built on trust and technical knowledge, in an industry where websites rarely show either."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Concept and direction",
+          "text": [
+            "Let the material speak. Raw clay and quarry photography carry the atmosphere, while white space and a dark slate accent keep the information easy to read."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Design exploration",
+          "text": [
+            "Values and working principles are numbered and broken into short passages, so a buyer can scan the page like a specification and still come away with a feeling for the company."
+          ],
+          "image": {
+            "src": "/media/fact-laptop.webp",
+            "width": 792,
+            "height": 790,
+            "alt": "Fact Trading Co. About Us page on a laptop in a dark blue setting"
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "image": {
+            "src": "/media/fact-stone.webp",
+            "width": 794,
+            "height": 791,
+            "alt": "Phone among floating rocks showing the Fact Trading Co. vision page"
+          }
+        }
+      ],
+      "slug": "fact-trading-co"
+    },
+    {
+      "title": "Concor",
+      "hidden": false,
+      "category": "Website / Tiles, Fabric & Home Decor",
+      "summary": "A product catalogue that behaves like a showroom: one surface at a time, at full size.",
+      "cover": {
+        "src": "/media/concor-laptop.webp",
+        "width": 791,
+        "height": 791,
+        "alt": "Concor website on a laptop showing its glazed porcelain tiles"
+      },
+      "background": "#dda584",
+      "year": "",
+      "contribution": "",
+      "technologies": [],
+      "url": "",
+      "story": [
+        {
+          "heading": "Background and challenge",
+          "text": [
+            "Concor’s range spans tiles, fabric and home decor, and the tiles alone run from glazed porcelain to wooden and full body. A conventional grid would make all of it look the same."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Concept and direction",
+          "text": [
+            "Treat each product line as a room. Large interior photography shows the surface where it will live, and an oversized number marks your place in the collection."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Design exploration",
+          "text": [
+            "Product names overlap their photographs and the numerals sit behind them, which gives flat material a sense of depth. On mobile the three divisions stack as bold, tappable bands."
+          ],
+          "image": {
+            "src": "/media/concor-duo.webp",
+            "width": 789,
+            "height": 791,
+            "alt": "Two phones showing Concor’s home page and its full body tiles page"
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "image": {
+            "src": "/media/concor-tiles.webp",
+            "width": 793,
+            "height": 790,
+            "alt": "Close view of a phone showing Concor’s wooden tiles page"
+          }
+        }
+      ],
+      "slug": "concor"
+    },
+    {
+      "title": "Smart Cart",
+      "hidden": false,
+      "category": "Personal Project / E-commerce",
+      "summary": "A complete shop, built independently, down to the last moving part.",
+      "cover": {
+        "src": "/media/smart-cart.webp",
+        "width": 838,
+        "height": 840,
+        "alt": "Smart Cart storefront on a laptop standing on concrete blocks in front of a red arch"
+      },
+      "background": "#d9cfcf",
+      "year": "",
+      "contribution": "Interface, state management, data fetching and authentication.",
+      "technologies": [
+        "React",
+        "Redux Toolkit",
+        "RTK Query",
+        "React Router",
+        "Tailwind CSS"
+      ],
+      "url": "",
+      "story": [
+        {
+          "heading": "Background and challenge",
+          "text": [
+            "Shops look simple until you build one. Accounts, carts, product data and navigation all have to agree with each other at every moment. Smart Cart was a way to work through that whole problem independently."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Concept and direction",
+          "text": [
+            "A light, open storefront where categories are always within reach and products get most of the space."
+          ],
+          "image": {
+            "src": "/media/smart-cart-front.webp",
+            "width": 839,
+            "height": 839,
+            "alt": "Front view of the Smart Cart home page on a laptop"
+          }
+        },
+        {
+          "heading": "Development",
+          "text": [
+            "The interface is React with React Router, styled with Tailwind CSS to respond to any screen.",
+            "Redux Toolkit manages the cart and application state, RTK Query handles data fetching, and an authentication layer protects accounts."
+          ],
+          "image": null
+        }
+      ],
+      "gallery": [],
+      "slug": "smart-cart"
+    },
+    {
+      "title": "EC Department",
+      "hidden": false,
+      "category": "Website / Government Engineering College, Rajkot",
+      "summary": "The website of my own department, built by a student team I led.",
+      "cover": {
+        "src": "/media/ec-department.webp",
+        "width": 793,
+        "height": 792,
+        "alt": "The Electronics & Communication Department website on a tablet resting on broken concrete"
+      },
+      "background": "#aab4ba",
+      "year": "2023",
+      "contribution": "Team lead, frontend and backend development.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "SQL"
+      ],
+      "url": "",
+      "story": [
+        {
+          "heading": "Background and challenge",
+          "text": [
+            "The Electronics & Communication Department needed one place for its students to find information about the department, its faculty and its academic programmes. I volunteered, and led the team that made it."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Concept and direction",
+          "text": [
+            "An institutional website should be easy to trust and easy to use. The building opens the page, a clear menu does the rest."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Development",
+          "text": [
+            "The front end is HTML, CSS and JavaScript. Node.js runs the backend, connected to an SQL database. I coordinated the team’s work and milestones through to launch."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Final result",
+          "text": [
+            "The website launched for the department and its community of around 400 students."
+          ],
+          "image": null
+        }
+      ],
+      "gallery": [],
+      "slug": "ec-department"
+    },
+    {
+      "title": "Student On Web Guide",
+      "hidden": false,
+      "category": "Website / E-learning",
+      "summary": "A learning platform for people taking their first steps in code.",
+      "cover": {
+        "src": "/media/guide-laptop.webp",
+        "width": 792,
+        "height": 792,
+        "alt": "Student On Web Guide home page on a laptop, with HTML, CSS and JavaScript courses"
+      },
+      "background": "#0b0b0b",
+      "year": "",
+      "contribution": "",
+      "technologies": [],
+      "url": "",
+      "story": [
+        {
+          "heading": "Background and challenge",
+          "text": [
+            "Anyone learning to code meets a wall of scattered material first. Student On Web Guide gathers courses in subjects such as Python, JavaScript, CSS and HTML, along with study resources, in one place."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Concept and direction",
+          "text": [
+            "Friendly before clever. Warm white, one energetic orange and recognisable subject marks, so a beginner always knows where to press next."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Design exploration",
+          "text": [
+            "The page opens with a welcome and one action, then moves straight to recommended courses. Search and login stay in view on every screen size."
+          ],
+          "image": {
+            "src": "/media/guide-phone.webp",
+            "width": 791,
+            "height": 791,
+            "alt": "Student On Web Guide on a phone surrounded by metal coils"
+          }
+        }
+      ],
+      "gallery": [],
+      "slug": "student-on-web-guide"
+    },
+    {
+      "title": "The Y",
+      "hidden": false,
+      "category": "Identity / Personal Brand",
+      "summary": "One blackletter character that has to hold everything I do.",
+      "cover": {
+        "src": "/media/identity-sign.webp",
+        "width": 793,
+        "height": 794,
+        "alt": "The Y monogram on an illuminated sign fixed to a concrete building"
+      },
+      "background": "#c9c9cd",
+      "year": "",
+      "contribution": "Identity, print and digital design.",
+      "technologies": [],
+      "url": "",
+      "story": [
+        {
+          "heading": "Background and challenge",
+          "text": [
+            "Designing for yourself removes every excuse. There is no brief to hide behind and nobody else to blame."
+          ],
+          "image": null
+        },
+        {
+          "heading": "Concept and direction",
+          "text": [
+            "A blackletter Y: an old form of writing for someone who works with new ones. It sits on a soft metallic gradient."
+          ],
+          "image": {
+            "src": "/media/identity-disc.webp",
+            "width": 838,
+            "height": 836,
+            "alt": "Black business card with the Y monogram lying on a ribbed copper disc"
+          }
+        },
+        {
+          "heading": "Design exploration",
+          "text": [
+            "The monogram works alone on a sign, a favicon or a card. The business cards come in a horizontal and a vertical version, in black, white and cream."
+          ],
+          "image": {
+            "src": "/media/identity-cards.webp",
+            "width": 836,
+            "height": 838,
+            "alt": "Horizontal business cards in black and cream"
+          }
+        }
+      ],
+      "gallery": [
+        {
+          "image": {
+            "src": "/media/identity-cards-dark.webp",
+            "width": 839,
+            "height": 840,
+            "alt": "Black and white Yash Viradiya business cards on a dark plinth"
+          }
+        }
+      ],
+      "slug": "yash-viradiya-identity"
+    }
+  ],
+  "craft": {
+    "title": "A creative mind.",
+    "second": "An engineering mindset.",
+    "tiers": {
+      "built": "Built on",
+      "often": "Used often",
+      "supporting": "Supporting"
+    },
+    "acts": [
+      {
+        "name": "Design",
+        "text": "What you see: rhythm, hierarchy, feeling.",
+        "items": [
+          {
+            "name": "UI/UX design",
+            "weight": "3",
+            "layer": "experience"
+          },
+          {
+            "name": "Interaction design",
+            "weight": "3",
+            "layer": "experience"
+          },
+          {
+            "name": "Visual identity",
+            "weight": "2",
+            "layer": "experience"
+          },
+          {
+            "name": "Typography",
+            "weight": "2",
+            "layer": "experience"
+          },
+          {
+            "name": "Layout systems",
+            "weight": "2",
+            "layer": "structure"
+          },
+          {
+            "name": "Motion direction",
+            "weight": "1",
+            "layer": "experience"
+          },
+          {
+            "name": "Creative exploration",
+            "weight": "1",
+            "layer": "idea"
+          }
+        ]
+      },
+      {
+        "name": "Engineering",
+        "text": "What holds it up: the layer nobody sees.",
+        "items": [
+          {
+            "name": "React",
+            "weight": "3",
+            "layer": "code"
+          },
+          {
+            "name": "Next.js",
+            "weight": "3",
+            "layer": "code"
+          },
+          {
+            "name": "Node.js",
+            "weight": "3",
+            "layer": "code"
+          },
+          {
+            "name": "JavaScript",
+            "weight": "2",
+            "layer": "code"
+          },
+          {
+            "name": "TypeScript",
+            "weight": "2",
+            "layer": "code"
+          },
+          {
+            "name": "Express",
+            "weight": "2",
+            "layer": "code"
+          },
+          {
+            "name": "MongoDB",
+            "weight": "2",
+            "layer": "structure"
+          },
+          {
+            "name": "Laravel",
+            "weight": "2",
+            "layer": "code"
+          },
+          {
+            "name": "PHP",
+            "weight": "2",
+            "layer": "code"
+          },
+          {
+            "name": "MySQL",
+            "weight": "1",
+            "layer": "structure"
+          },
+          {
+            "name": "REST APIs",
+            "weight": "1",
+            "layer": "structure"
+          },
+          {
+            "name": "React Native",
+            "weight": "1",
+            "layer": "code"
+          },
+          {
+            "name": "HTML",
+            "weight": "1",
+            "layer": "code"
+          },
+          {
+            "name": "CSS",
+            "weight": "1",
+            "layer": "code"
+          },
+          {
+            "name": "Git",
+            "weight": "1",
+            "layer": "code"
+          },
+          {
+            "name": "Docker",
+            "weight": "1",
+            "layer": "code"
+          }
+        ]
+      },
+      {
+        "name": "Product thinking",
+        "text": "What it is for: every layer informs the next.",
+        "items": [
+          {
+            "name": "Problem solving",
+            "weight": "3",
+            "layer": "idea"
+          },
+          {
+            "name": "System architecture",
+            "weight": "3",
+            "layer": "structure"
+          },
+          {
+            "name": "User experience",
+            "weight": "2",
+            "layer": "experience"
+          },
+          {
+            "name": "Workflow design",
+            "weight": "2",
+            "layer": "structure"
+          },
+          {
+            "name": "Prototyping",
+            "weight": "2",
+            "layer": "structure"
+          },
+          {
+            "name": "Product exploration",
+            "weight": "1",
+            "layer": "idea"
+          },
+          {
+            "name": "Experimentation",
+            "weight": "1",
+            "layer": "idea"
+          }
+        ]
+      }
+    ]
+  },
+  "journey": {
+    "title": "Every version of me built the next one.",
+    "milestones": [
+      {
+        "when": "2020 – 2024",
+        "title": "Electronics & Communication Engineering",
+        "place": "Government Engineering College, Rajkot",
+        "text": "A bachelor’s degree in how signals become systems, and the years in which I started building for the web.",
+        "drawing": "signal",
+        "image": null
+      },
+      {
+        "when": "May 2023",
+        "title": "PHP Intern",
+        "place": "Creative Brainz Technologies",
+        "text": "Server-side development with a team. I worked on a blood management system, managing and testing its backend APIs and contributing to the frontend.",
+        "drawing": "drop",
+        "image": null
+      },
+      {
+        "when": "Sept 2023",
+        "title": "Department website, team lead",
+        "place": "Government Engineering College, Rajkot",
+        "text": "As a volunteer I led the student team that built and launched the website of my own department.",
+        "drawing": "website",
+        "image": null
+      },
+      {
+        "when": "May 2024 – May 2026",
+        "title": "Full Stack Developer",
+        "place": "Stylo The Graphics Hub",
+        "text": "Full stack web development, from the interface through to the systems behind it.",
+        "drawing": "stack",
+        "image": null
+      },
+      {
+        "when": "Present",
+        "title": "Self-employed",
+        "place": "My own services",
+        "text": "I work for myself now, with my own services in web development and branding.",
+        "drawing": "studio",
+        "image": null
+      },
+      {
+        "when": "Always",
+        "title": "Independent explorations",
+        "place": "Creative and product work",
+        "text": "Interfaces, identities and product ideas made to find out whether they work.",
+        "drawing": "endless",
+        "image": null
+      }
+    ]
+  },
+  "world": {
+    "title": "Beyond the screen",
+    "subtitle": "When the laptop closes, I go looking.",
+    "open": {
+      "src": "/media/open.webp",
+      "width": 2400,
+      "height": 3200,
+      "alt": "Yash seen from behind, arms stretched wide, facing green fields under a pale sky"
+    },
+    "line": "Capturing places, nature & little moments.",
+    "text": [
+      "Out here nothing loads and nothing needs fixing. I walk, I look, and I wait for something small to catch my eye."
+    ],
+    "sky": {
+      "src": "/media/sky.webp",
+      "width": 2000,
+      "height": 2667,
+      "alt": "Yash in profile, a hand resting on the head, looking out into a pale empty sky beside dark green leaves"
+    },
+    "rideTitle": "Little moments, on the road.",
+    "rideText": "Everything along this road was seen, framed and taken for @frame.by.yash.",
+    "lights": [
+      {
+        "line": "",
+        "photos": [
+          {
+            "image": {
+              "src": "/media/sun-full.webp",
+              "width": 2080,
+              "height": 2600,
+              "alt": "A red flag in front of a low sun, carved roofs in shadow"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/tower-full.webp",
+              "width": 2080,
+              "height": 2600,
+              "alt": "A carved sandstone tower against a pale golden sky"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/dancer-full.webp",
+              "width": 1440,
+              "height": 1800,
+              "alt": "Stone carving of a dancing Ganesha framed by small pillars"
+            },
+            "stack": false
+          }
+        ],
+        "skyTop": "#c79a62",
+        "skyLow": "#f0cf93",
+        "land": "#2b1a12",
+        "ink": "dark"
+      },
+      {
+        "line": "Look closer…",
+        "photos": [
+          {
+            "image": {
+              "src": "/media/statue-full.webp",
+              "width": 2600,
+              "height": 2600,
+              "alt": "A great seated Shiva statue lit in amber under storm clouds"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/hand-full.webp",
+              "width": 2600,
+              "height": 2600,
+              "alt": "A raised stone hand with an Om sign beside a trident"
+            },
+            "stack": true
+          },
+          {
+            "image": {
+              "src": "/media/drum-full.webp",
+              "width": 2600,
+              "height": 2600,
+              "alt": "Amber stone arms holding a drum against a grey sky"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/face-full.webp",
+              "width": 2481,
+              "height": 2481,
+              "alt": "Face of the statue from below, against a grey sky"
+            },
+            "stack": false
+          }
+        ],
+        "skyTop": "#1d2729",
+        "skyLow": "#77705f",
+        "land": "#1b1712",
+        "ink": "light"
+      },
+      {
+        "line": "I wasn’t looking for anything. Then I found this little piece of sunshine.",
+        "photos": [
+          {
+            "image": {
+              "src": "/media/sunshine-full.webp",
+              "width": 1952,
+              "height": 2600,
+              "alt": "A single yellow flower among dark green leaves"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/petals-full.webp",
+              "width": 1952,
+              "height": 2600,
+              "alt": "A yellow flower from very close, its orange centre in detail"
+            },
+            "stack": false
+          }
+        ],
+        "skyTop": "#26343a",
+        "skyLow": "#a9ab8c",
+        "land": "#151a10",
+        "ink": "light"
+      },
+      {
+        "line": "",
+        "photos": [
+          {
+            "image": {
+              "src": "/media/arch-full.webp",
+              "width": 875,
+              "height": 1095,
+              "alt": "Birds crossing a dark archway, a white domed monument behind it"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/dome-full.webp",
+              "width": 1696,
+              "height": 2045,
+              "alt": "A white marble dome between dark leaves and blossoms"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/white-shirt-full.webp",
+              "width": 886,
+              "height": 1112,
+              "alt": "Yash from behind in a white shirt, looking at a white marble monument"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/kiosk-full.webp",
+              "width": 1799,
+              "height": 2174,
+              "alt": "A red sandstone turret under feathery branches"
+            },
+            "stack": false
+          }
+        ],
+        "skyTop": "#6f9cc4",
+        "skyLow": "#cfe1ec",
+        "land": "#26331f",
+        "ink": "dark"
+      },
+      {
+        "line": "There’s beauty in every little detail.",
+        "photos": [
+          {
+            "image": {
+              "src": "/media/window-full.webp",
+              "width": 1495,
+              "height": 1648,
+              "alt": "A small domed pavilion seen through tall marble columns"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/lattice-full.webp",
+              "width": 1076,
+              "height": 1428,
+              "alt": "Arches with inlaid flowers, a pigeon resting on a capital"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/pillars-full.webp",
+              "width": 1680,
+              "height": 1118,
+              "alt": "Carved red pillars leaning out of deep shadow"
+            },
+            "stack": true
+          },
+          {
+            "image": {
+              "src": "/media/red-full.webp",
+              "width": 2160,
+              "height": 1434,
+              "alt": "A hall of carved red sandstone"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/domes-full.webp",
+              "width": 2160,
+              "height": 2534,
+              "alt": "Two weathered marble domes against a white sky"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/ceiling-full.webp",
+              "width": 1950,
+              "height": 2600,
+              "alt": "A vaulted ceiling covered in painted flowers"
+            },
+            "stack": false
+          },
+          {
+            "image": {
+              "src": "/media/door-full.webp",
+              "width": 1950,
+              "height": 2600,
+              "alt": "A traveller with a backpack standing in a bright doorway of a dark painted hall"
+            },
+            "stack": false
+          }
+        ],
+        "skyTop": "#cfc6b6",
+        "skyLow": "#b98a6a",
+        "land": "#33201a",
+        "ink": "dark"
+      }
+    ],
+    "farewell": "Calm se kaam.",
+    "farewellText": "Work, but calmly.",
+    "handle": "@frame.by.yash",
+    "href": "https://www.instagram.com/frame.by.yash/",
+    "menuImage": {
+      "src": "/media/petals.webp",
+      "width": 1500,
+      "height": 1698,
+      "alt": ""
+    }
+  },
+  "next": {
+    "title": "I’m not done exploring.",
+    "text": [
+      "There are products I want to build, ideas I want to experiment with, and experiences I haven’t imagined yet.",
+      "I’m constantly exploring better ways to design, develop, and bring meaningful digital products to life."
+    ],
+    "last": "The next chapter is always under construction.",
+    "closing": "I think in ideas.\nI design in experiences.\nI build in possibilities."
+  },
+  "contact": {
+    "title": "Every great idea starts with a conversation.",
+    "text": "Have an interesting project? A product idea? Or simply want to create something different?",
+    "call": "Let’s make it happen.",
+    "footer": "Designed with curiosity. Built with intention."
+  },
+  "missing": {
+    "title": "This idea doesn’t exist yet.",
+    "text": "The page may have moved, or the address has a typo.",
+    "link": "Back to the beginning"
+  }
+}

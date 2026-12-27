@@ -1,0 +1,11 @@
+Model Information:
+* title:	T1 HELMET
+* source:	https://sketchfab.com/3d-models/t1-helmet-dd5bce9ea5ef408e96858fd0e5c93421
+* author:	Netovanniy (https://sketchfab.com/Netovanniy)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "T1 HELMET" (https://sketchfab.com/3d-models/t1-helmet-dd5bce9ea5ef408e96858fd0e5c93421) by Netovanniy (https://sketchfab.com/Netovanniy) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

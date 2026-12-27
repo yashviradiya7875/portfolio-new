@@ -1,0 +1,31 @@
+import { getContent } from "@/content/store";
+import { Lines } from "../ui/Lines";
+import { ChapterLabel } from "../ui/ChapterLabel";
+
+export function NextChapter() {
+  const { next, chapters } = getContent();
+  return (
+    <section id="next" data-chapter="next" aria-labelledby="next-title" className="shell relative pt-[34vh]">
+      <ChapterLabel id="next" label={chapters.next} />
+      <h2 id="next-title" data-split className="mt-7 max-w-[8ch] text-display uppercase">
+        <Lines>{next.title}</Lines>
+      </h2>
+      <div
+        data-reveal
+        className="mt-[9vh] max-w-[44ch] space-y-5 text-lead text-silver lg:max-w-[min(44ch,43%)]"
+      >
+        {next.text.map((t) => (
+          <p key={t}>{t}</p>
+        ))}
+        <p className="text-bone">{next.last}</p>
+      </div>
+      <p
+        data-lit
+        data-clear
+        className="mt-[34vh] pb-[24vh] text-[clamp(2rem,6.6vw,8.5rem)] font-semibold leading-[1] tracking-[-0.05em] uppercase"
+      >
+        <Lines>{next.closing}</Lines>
+      </p>
+    </section>
+  );
+}
