@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap, prefersReducedMotion } from "../motion/gsap";
+import { gsap } from "../motion/gsap";
 
 /**
  * Lays a binary version of the neighbouring photograph over it, then removes it
@@ -10,6 +10,7 @@ import { gsap, prefersReducedMotion } from "../motion/gsap";
  *
  * Phones arrive fast and load slowly. So plain digits wait where the photograph
  * is still missing, and the change takes its time however quick the swipe was.
+ * Nothing moves here, digits only give way, so it also runs with reduced motion.
  */
 type Props = {
   /** Where the photograph appears first, as fractions of its frame. */
@@ -29,7 +30,7 @@ export function CodeVeil({ focus }: Props) {
     const image = stage?.querySelector("img");
     const track = canvas?.closest<HTMLElement>("[data-threshold]");
     const pen = canvas?.getContext("2d");
-    if (!canvas || !stage || !image || !track || !pen || prefersReducedMotion()) return;
+    if (!canvas || !stage || !image || !track || !pen) return;
 
     let layer: HTMLCanvasElement | null = null;
     let cells: Array<{ x: number; y: number; at: number }> = [];
@@ -43,11 +44,11 @@ export function CodeVeil({ focus }: Props) {
     let alive = true;
     const small = window.matchMedia("(max-width: 1023px)").matches;
 
-    /** How far the photograph should have come through. On phones it begins on arrival. */
+    /** How far the photograph should have come through. First the digits have the screen. */
     const wanted = () => {
       const { top, height } = track.getBoundingClientRect();
       const progress = -top / Math.max(1, height - stage.clientHeight);
-      const [from, to] = small ? [-0.06, 0.74] : [0.14, 0.8];
+      const [from, to] = small ? [0.12, 0.84] : [0.14, 0.8];
       return Math.min(1, Math.max(0, (progress - from) / (to - from)));
     };
 
@@ -105,8 +106,8 @@ export function CodeVeil({ focus }: Props) {
       // The plain digits may be asked for last, but never cover the real ones.
       if (!photo && resolved) return;
       width = w;
-      const ratio = Math.min(window.devicePixelRatio, 1.5);
-      cw = Math.round((w < 1024 ? 8 : 11) * ratio);
+      const ratio = Math.min(window.devicePixelRatio, small ? 2 : 1.5);
+      cw = Math.round((w < 1024 ? 9 : 11) * ratio);
       ch = Math.round(cw * 1.6);
       const sparse = w === window.innerWidth;
       const columns = Math.ceil((w * ratio) / cw);
@@ -164,9 +165,10 @@ export function CodeVeil({ focus }: Props) {
           const tone = (r * 0.3 + g * 0.59 + b * 0.11) / 255;
           c.fillStyle = `rgb(8 9 9 / ${data[o + 3] / 255})`;
           c.fillRect(x * cw, y * ch, cw, ch);
-          // Pale skies stay sparse, so the figure and the land carry the picture.
-          if (!sparse || tone < 0.76 || chance(y, x) < 0.035) {
-            const lift = 0.35 + tone * 0.75;
+          // Pale skies stay dim on a phone, so the words and the figure carry the picture.
+          const pale = sparse && small && tone > 0.7;
+          if (pale || !sparse || tone < 0.76 || chance(y, x) < 0.035) {
+            const lift = pale ? 0.3 + chance(y, x) * 0.16 : small ? 0.7 + tone * 0.9 : 0.35 + tone * 0.75;
             const [red, green, blue] = [r * lift + 14, g * lift + 16, b * lift + 14].map(Math.round);
             c.fillStyle = `rgb(${red} ${green} ${blue} / ${data[o + 3] / 255})`;
             c.fillText(chance(x, y) < 0.5 ? "0" : "1", (x + 0.5) * cw, (y + 0.54) * ch);
@@ -191,16 +193,7 @@ export function CodeVeil({ focus }: Props) {
       const next = track.parentElement?.querySelector<HTMLImageElement>(".world__sky-photo img");
       if (near && next) next.loading = "eager";
     };
-    // Without its photograph the page is not left in the dark.
-    const lost = () => {
-      if (image.naturalWidth) return;
-      resolved = true;
-      pen.clearRect(0, 0, canvas.width, canvas.height);
-      canvas.dataset.ready = "true";
-      layer = null;
-    };
     image.addEventListener("load", arrived);
-    image.addEventListener("error", lost);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -228,7 +221,6 @@ export function CodeVeil({ focus }: Props) {
       window.removeEventListener("resize", resize);
       observer.disconnect();
       image.removeEventListener("load", arrived);
-      image.removeEventListener("error", lost);
       gsap.ticker.remove(tick);
     };
   }, [fx, fy]);

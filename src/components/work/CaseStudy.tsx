@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "../ui/Photo";
 import { GROUND, type Picture, type ShownProject } from "@/content/types";
 import { TransitionLink } from "../ui/TransitionLink";
 
@@ -37,7 +37,7 @@ export function CaseStudy({ project, previous, next }: Props) {
             </p>
           </div>
           <div className="relative min-h-[60vw] overflow-clip lg:min-h-0">
-            <Image
+            <Photo
               src={project.cover}
               alt={project.cover.alt}
               fill
@@ -125,7 +125,7 @@ function Figure({ image, className }: { image: Picture; className?: string }) {
   return (
     <div className={`overflow-clip ${className ?? ""}`}>
       <div data-zoom>
-        <Image
+        <Photo
           src={image}
           alt={image.alt}
           quality={85}

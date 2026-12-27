@@ -851,9 +851,15 @@ html[data-scene-live] .thoughtform-poster {
 .code-veil {
   display: none;
 }
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@media (scripting: enabled) {
   .threshold {
     height: 260svh;
+  }
+  /* One swipe is a whole screen on a phone. The digits need more than that. */
+  @media (max-width: 1023px) {
+    .threshold {
+      height: 330svh;
+    }
   }
   .code-veil {
     display: block;

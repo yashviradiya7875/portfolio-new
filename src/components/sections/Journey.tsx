@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "../ui/Photo";
 import type { CSSProperties } from "react";
 import { getContent } from "@/content/store";
 import { BitField } from "../ui/BitField";
@@ -55,7 +55,7 @@ export async function Journey() {
                 </div>
                 <div className="version__picture">
                   {m.image ? (
-                    <Image
+                    <Photo
                       src={m.image}
                       alt={m.image.alt}
                       sizes="(max-width: 1023px) 100vw, 46vw"

@@ -1,11 +1,12 @@
 "use client";
 
-import Image, { getImageProps } from "next/image";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Light, Photo, Picture } from "@/content/types";
+import { sized } from "@/content/widths";
 import { onRideFailed, onSceneFailed, sceneSignals } from "@/scene/signals";
 import { gsap, ScrollTrigger } from "../motion/gsap";
 import { Lines } from "../ui/Lines";
+import { Photo as Print } from "../ui/Photo";
 
 type Shot = Photo & { image: Picture };
 
@@ -263,8 +264,7 @@ export function Ride({ title, text, lights }: { title: string; text: string; lig
   // Turning over a photograph leaves the ones on the road untouched.
   const road = useMemo(() => {
     // The road needs the full height of a print on a sharp screen, not more.
-    const file = (photo: Shot, width: number) =>
-      getImageProps({ src: photo.image, alt: "", width: width / 2, quality: 85 }).props.src;
+    const file = (photo: Shot, width: number) => sized({ src: photo.image.src, width });
     const button = (photo: Shot) => (
       <button
         key={photo.image.src}
@@ -282,7 +282,7 @@ export function Ride({ title, text, lights }: { title: string; text: string; lig
           dialog.current?.showModal();
         }}
       >
-        <Image src={photo.image} alt="" sizes="(max-width: 639px) 90vw, 32vw" />
+        <Print src={photo.image} alt="" sizes="(max-width: 639px) 90vw, 32vw" />
       </button>
     );
     return (
@@ -359,7 +359,7 @@ export function Ride({ title, text, lights }: { title: string; text: string; lig
         <figure className="grid h-full grid-rows-[1fr_auto]">
           <div className="relative min-h-0">
             {shown ? (
-              <Image
+              <Print
                 key={index}
                 src={shown.image}
                 alt={shown.image.alt}

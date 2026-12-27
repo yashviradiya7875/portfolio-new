@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "../ui/Photo";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { GROUND, projectLink, type ShownProject } from "@/content/types";
 import { gsap, ScrollTrigger } from "../motion/gsap";
@@ -142,7 +142,7 @@ export function Reel({ projects }: { projects: ReelProject[] }) {
                   onPointerMove={look}
                   onPointerLeave={() => digits.current?.look()}
                 >
-                  <Image
+                  <Photo
                     src={project.cover}
                     alt={project.cover.alt}
                     fill

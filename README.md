@@ -26,11 +26,12 @@ Open `/admin` and sign in. Every text, link, project, skill, milestone and photo
 
 Everything is stored in the `content` folder:
 
-| Path                | Contains                                                                                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `content/site.json` | All text and lists                                                                                           |
-| `content/media`     | All pictures, served from `/media/<name>`                                                                    |
-| `content/private`   | The login (as a hash) and earlier versions. Never served, never committed. Keep it out of anything you share |
+| Path                    | Contains                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `content/site.json`     | All text and lists                                                                                                             |
+| `content/media`         | All pictures, served from `/media/<name>`                                                                                      |
+| `/photo/<width>/<name>` | The same pictures in the size a screen needs, made by the site itself (`src/app/photo`). Vercel only resizes files in `public` |
+| `content/private`       | The login (as a hash) and earlier versions. Never served, never committed. Keep it out of anything you share                   |
 
 Not editable in the panel: the 3D portrait, the bike, the drawings and the monogram. They are part of the design.
 

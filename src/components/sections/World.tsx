@@ -1,8 +1,8 @@
 import localFont from "next/font/local";
-import Image from "next/image";
 import { getContent } from "@/content/store";
 import { ChapterLabel } from "../ui/ChapterLabel";
 import { Lines } from "../ui/Lines";
+import { Photo } from "../ui/Photo";
 import { CodeVeil } from "../world/CodeVeil";
 import { Evening } from "../world/Evening";
 import { Ride } from "../world/Ride";
@@ -29,11 +29,11 @@ export async function World() {
       <div data-threshold className="threshold">
         <div className="sticky top-0 h-svh overflow-clip bg-obsidian">
           {world.open ? (
-            <Image
+            <Photo
               src={world.open}
               alt={world.open.alt}
               fill
-              sizes="(max-width: 1023px) 170vw, 100vw"
+              sizes="100vw"
               className="object-cover object-[58%_30%] lg:object-[50%_53%]"
             />
           ) : null}
@@ -71,7 +71,7 @@ export async function World() {
           </div>
           <div className="world__sky-photo relative aspect-[3/4] lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:aspect-auto">
             {world.sky ? (
-              <Image
+              <Photo
                 src={world.sky}
                 alt={world.sky.alt}
                 fill

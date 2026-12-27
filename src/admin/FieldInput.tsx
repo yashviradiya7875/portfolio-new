@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { blankEntry, type Field, type Fields } from "@/content/schema";
 import type { Picture } from "@/content/types";
@@ -284,7 +284,7 @@ function ImageInput({ field, value, onChange, onSibling }: Props<Of<"image">>) {
         }}
       >
         {picture ? (
-          <Image src={picture} alt={picture.alt} sizes="240px" className="picture__image" />
+          <Photo src={picture} alt={picture.alt} sizes="240px" className="picture__image" />
         ) : (
           <span className="picture__empty">Drop a picture here</span>
         )}
@@ -387,7 +387,7 @@ function List({ field, value, onChange }: Props<Of<"list">>) {
                   onClick={() => setOpen(open === id ? null : id)}
                   className="entry__name"
                 >
-                  {thumb ? <Image src={thumb} alt="" sizes="48px" className="entry__thumb" /> : null}
+                  {thumb ? <Photo src={thumb} alt="" sizes="48px" className="entry__thumb" /> : null}
                   <span className="truncate">{name}</span>
                   {entry.hidden === true ? <span className="entry__note">Hidden</span> : null}
                   {"cover" in entry && !entry.cover ? (
