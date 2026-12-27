@@ -946,6 +946,27 @@ html[data-scene-live] .thoughtform-poster {
   width: max-content;
   will-change: transform;
 }
+/* A finger on the menu or on a photograph never moves the page behind it. */
+@media (pointer: coarse) {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+.ride__still {
+  display: none;
+}
+.ride--live .ride__still {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 700ms;
+}
+.ride--live[data-ready] .ride__still {
+  opacity: 0;
+}
 .ride--live .ride__title {
   position: absolute;
   z-index: 1;

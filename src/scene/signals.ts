@@ -13,6 +13,8 @@ export const sceneSignals = {
    * course is 1 on the way there and -1 on the way back.
    */
   road: { lens: 0, x: 0, speed: 0, hold: 0, drag: 0, framed: -1, course: 1 },
+  /** True while the ride can be drawn. Until then a still of the desk is shown. */
+  rideReady: false,
   /** True while a photograph or the menu covers the screen, so nothing is drawn. */
   covered: false,
   /** True when there will be no 3D scene on this visit. */

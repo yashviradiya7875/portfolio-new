@@ -56,7 +56,7 @@ To add a field, describe it in `src/content/schema.ts` and `src/content/types.ts
 - `scripts/nature`: how trees, grass and tarmac in `public/ride` were drawn from scanned models. Only needed to change them
 - `src/components/world/CodeVeil.tsx`: turns a photograph into zeros and ones and back while scrolling
 - `src/assets/my images`: original photographs, not used directly. Web versions are in `content/media`.
-- `src/assets/portrait-desktop.webp`, `portrait-mobile.webp`, `call.webp`: stills shown before or instead of WebGL. Recapture them if the hero pose changes. The `anatomy-*.webp` files do the same for the screen in layers
+- `src/assets/portrait-desktop.webp`, `portrait-mobile.webp`, `portrait-edge.webp`, `call.webp`, and `public/ride/still-*.webp` (the desk while the ride loads): stills shown before or instead of WebGL. Recapture them if the hero pose changes. The `anatomy-*.webp` files do the same for the screen in layers
 - `src/admin`: the panel. `account.ts` is the login, `actions.ts` saves, `FieldInput.tsx` draws the forms. Uploads arrive in `src/app/admin/upload`
 - `src/content`: `schema.ts` describes and checks every field, `store.ts` reads and writes the `content` folder
 - `src/components/work`: `Reel.tsx` is the list of names and the screen beside it, `digits.ts` turns one picture into the next through zeros and ones
@@ -87,8 +87,9 @@ The website runs on Vercel. A disk there forgets everything, so the panel saves 
 
 - Publish a change in the code: `npx vercel deploy --prod` in this folder. `.vercelignore` keeps source photos, models and the login file on this computer.
 - **Texts and pictures are edited at `/admin` of the live website.** After the first save there, the live content is in the store, and `content/site.json` in this folder is only the starting point. Deploying never overwrites it. A panel opened on localhost changes only this computer.
-- Copy the live content back: `npx vercel blob get site.json --access private --output content/site.json`.
-- Forgotten login: `npm run admin:login`, then `npx vercel blob put content/private/account.json --access private --pathname private/account.json --allow-overwrite`. It works within five minutes.
+- The two commands below need the key of the store, `BLOB_READ_WRITE_TOKEN`. It is in the Vercel dashboard under Settings, Environment Variables of the project. Never share or commit it.
+- Copy the live content back: `npx vercel blob get site.json --access private --output content/site.json --rw-token <key>`.
+- Forgotten login: `npm run admin:login`, then `npx vercel blob put content/private/account.json --access private --pathname private/account.json --force --rw-token <key>`. It works within five minutes.
 - The address in links, sitemap and share cards follows the production domain of the Vercel project, not the field in the panel.
 
 ### A server of your own

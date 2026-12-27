@@ -55,7 +55,8 @@ export const DESKTOP: Score = {
 export const MOBILE: Score = {
   ...DESKTOP,
   intro: { ...intro, figureTurn: 0, figureX: 0, figureY: 0.3, figureScale: 0.67 },
-  next: { ...DESKTOP.next, figure: 0 },
+  // It fills the element marked data-figure, between the words, and moves with it.
+  next: { ...DESKTOP.next, figureX: 0, figureY: 0 },
 };
 
 export const ORDER: ChapterId[] = [

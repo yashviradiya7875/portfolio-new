@@ -118,6 +118,8 @@ export async function createScene(canvas: HTMLCanvasElement) {
   /** Lines that need the full width of the screen. */
   const wideLines = () => sections.map((section) => section?.querySelector("[data-clear]") ?? null);
   let lines = wideLines();
+  /** On phones the profile has a place of its own between the words. */
+  let slot = document.querySelector("[data-figure]");
   /** The telephone at the end, and the address it asks you to write to. */
   const findCall = () => ({
     place: document.querySelector("[data-call]"),
@@ -157,6 +159,14 @@ export async function createScene(canvas: HTMLCanvasElement) {
       }
       carried = carried * (1 - enter) + past * enter;
     });
+    if (score === MOBILE && slot) {
+      const box = slot.getBoundingClientRect();
+      if (box.top < vh * 1.3) {
+        const { figureX, figureY } = score.next;
+        pose = { ...pose, figureX, figureY, figureScale: box.height / vh };
+        carried = 0.5 - (box.top + box.height / 2) / vh;
+      }
+    }
     return { ...pose, hidden, carried };
   };
 
@@ -314,12 +324,19 @@ export async function createScene(canvas: HTMLCanvasElement) {
     phone.draw();
   };
 
+  /** On phones the ride starts early, but lets the photographs before it load first. */
+  const rideMayLoad = (top: number, vh: number) => {
+    if (!compact || top < vh * 1.5) return top < vh * 4;
+    const before = document.querySelectorAll<HTMLImageElement>(".threshold img, .world__sky-photo img");
+    return top < vh * 9 && [...before].every((image) => image.complete);
+  };
+
   /** Draws the ride when it is on screen. Returns whether it did. */
   const drivesBy = (dt: number) => {
     if (!road?.classList.contains("ride--live")) return false;
     const { top, bottom } = road.getBoundingClientRect();
     const vh = window.innerHeight;
-    if (rideState === "idle" && top < vh * 4 && bottom > -vh) {
+    if (rideState === "idle" && bottom > -vh && rideMayLoad(top, vh)) {
       rideState = "loading";
       const current = road;
       void import("./ride/road")
@@ -328,6 +345,7 @@ export async function createScene(canvas: HTMLCanvasElement) {
           if (gone || road !== current) return made.dispose();
           ride = made;
           rideState = "ready";
+          sceneSignals.rideReady = true;
         })
         // Without its files it stays what it is without a scene: a photo story.
         .catch(() => window.dispatchEvent(new Event(RIDE_FAILED)));
@@ -431,6 +449,7 @@ export async function createScene(canvas: HTMLCanvasElement) {
       wanted = active;
       sections = chapters();
       lines = wideLines();
+      slot = document.querySelector("[data-figure]");
       call = findCall();
       stages = findStages();
       thoughts = findThoughts();
@@ -440,6 +459,7 @@ export async function createScene(canvas: HTMLCanvasElement) {
         // Coming back from another page: the old elements are gone.
         road = current;
         ride?.dispose();
+        sceneSignals.rideReady = false;
         ride = null;
         lightened = false;
         rideState = "idle";
@@ -450,6 +470,7 @@ export async function createScene(canvas: HTMLCanvasElement) {
       wanted = false;
       gone = true;
       ride?.dispose();
+      sceneSignals.rideReady = false;
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointer);

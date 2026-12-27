@@ -139,8 +139,11 @@ export function Ride({ title, text, lights }: { title: string; text: string; lig
         if (!visible) return;
         const delta = Math.min(ms / 1000, 0.05);
         const scrolled = window.scrollY - trigger.start - lead;
-        const through = gsap.utils.clamp(0, 1, 1 + scrolled / lead);
-        signal.lens += (through - signal.lens) * (1 - Math.exp(-7 * delta));
+        ride.toggleAttribute("data-ready", sceneSignals.rideReady);
+        // The way through the lens waits for the scene, and is never skipped by a quick swipe.
+        const through = sceneSignals.rideReady ? gsap.utils.clamp(0, 1, 1 + scrolled / lead) : 0;
+        const stride = (through - signal.lens) * (1 - Math.exp(-7 * delta));
+        signal.lens += gsap.utils.clamp(-1.3 * delta, 1.3 * delta, stride);
         // Scrolling up turns the bike around. A trembling finger does not.
         const along = Math.max(0, scrolled);
         if (through < 0.5) {
@@ -183,6 +186,8 @@ export function Ride({ title, text, lights }: { title: string; text: string; lig
             best = i;
           }
         });
+        // There is nothing to frame before the road can be seen.
+        if (signal.lens < 0.86) best = -1;
         signal.framed = best;
         if (best !== frame.at) {
           frame.at = best;
@@ -321,6 +326,11 @@ export function Ride({ title, text, lights }: { title: string; text: string; lig
   return (
     <div ref={root} id="road" className="ride">
       <div className="ride__stage">
+        {/* The desk, until the real one has loaded. */}
+        <picture>
+          <source media="(max-aspect-ratio: 11/10)" srcSet="/ride/still-tall.webp" />
+          <img src="/ride/still-wide.webp" alt="" loading="lazy" decoding="async" className="ride__still" />
+        </picture>
         <h3 className="ride__title font-serif text-[clamp(2.7rem,6.4vw,8rem)] leading-[0.95] tracking-[-0.04em] text-bone">
           <Lines>{title}</Lines>
         </h3>

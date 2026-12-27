@@ -9,7 +9,12 @@ const config: NextConfig = {
     qualities: [75, 85],
   },
   async headers() {
+    const kept = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
     return [
+      // Models and textures: a returning visitor does not download them again.
+      { source: "/ride/:path*", headers: kept },
+      { source: "/portrait/:path*", headers: kept },
+      { source: "/scene/:path*", headers: kept },
       {
         source: "/admin/:path*",
         headers: [
