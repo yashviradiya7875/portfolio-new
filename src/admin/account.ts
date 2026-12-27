@@ -1,8 +1,6 @@
 import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { cookies, headers } from "next/headers";
-import { PRIVATE, writeSafely } from "@/content/store";
+import { readStored, writeStored } from "@/content/files";
 
 /**
  * One account. The password is stored as a scrypt hash, the session is a
@@ -11,7 +9,7 @@ import { PRIVATE, writeSafely } from "@/content/store";
  */
 type Account = { user: string; salt: string; hash: string; secret: string };
 
-const FILE = path.join(PRIVATE, "account.json");
+const FILE = "private/account.json";
 const COOKIE = "admin_session";
 const DAYS = 7;
 export const SHORTEST = 10;
@@ -29,13 +27,26 @@ const derive = (password: string, salt: string) =>
 const same = (a: Buffer, b: Buffer) => a.length === b.length && timingSafeEqual(a, b);
 const sign = (text: string, secret: string) => createHmac("sha256", secret).update(text).digest();
 
+/**
+ * Remembered for a few minutes in the cloud, where every reading is counted:
+ * knocking on the door must not use up the store. On a disk it is read afresh.
+ */
+const REMEMBER = process.env.VERCEL || process.env.CONTENT_IN_CLOUD ? 5 * 60_000 : 0;
+let remembered: { account: Account | null; until: number } | null = null;
+
 export async function getAccount(): Promise<Account | null> {
+  if (remembered && remembered.until > Date.now()) return remembered.account;
+  let account: Account | null = null;
   try {
-    const { user, salt, hash, secret } = JSON.parse(await readFile(FILE, "utf8"));
-    return user && salt && hash && secret ? { user, salt, hash, secret } : null;
-  } catch {
+    const stored = await readStored(FILE);
+    const { user, salt, hash, secret } = JSON.parse(stored?.data.toString("utf8") ?? "{}");
+    if (user && salt && hash && secret) account = { user, salt, hash, secret };
+  } catch (error) {
+    console.error("The login could not be read:", error);
     return null;
   }
+  remembered = { account, until: Date.now() + REMEMBER };
+  return account;
 }
 
 async function startSession(secret: string) {
@@ -110,7 +121,9 @@ export async function changePassword(current: string, user: string, next: string
   const salt = randomBytes(16).toString("hex");
   const secret = randomBytes(32).toString("hex");
   const hash = (await derive(next || current, salt)).toString("hex");
-  await writeSafely(FILE, JSON.stringify({ user, salt, hash, secret } satisfies Account, null, 2));
+  const account: Account = { user, salt, hash, secret };
+  await writeStored(FILE, JSON.stringify(account, null, 2));
+  remembered = { account, until: Date.now() + REMEMBER };
   await startSession(secret);
   return null;
 }

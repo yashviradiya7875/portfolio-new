@@ -1,10 +1,8 @@
 import { randomBytes } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import sharp, { type Sharp } from "sharp";
 import { getUser } from "@/admin/account";
 import { slugify } from "@/content/schema";
-import { MEDIA } from "@/content/store";
+import { writeStored } from "@/content/files";
 
 const LIMIT = 30 * 1024 * 1024;
 /** Longest side in pixels. */
@@ -75,8 +73,7 @@ export async function POST(request: Request) {
 
     const name = `${slugify(file.name.replace(/\.[^.]*$/, "")).slice(0, 40) || "picture"}-${randomBytes(5).toString("hex")}`;
     const src = `${name}.${kind === "share" ? "jpg" : "webp"}`;
-    await mkdir(MEDIA, { recursive: true });
-    await writeFile(path.join(/* turbopackIgnore: true */ MEDIA, src), data);
+    await writeStored(`media/${src}`, data);
     const result: Record<string, unknown> = { src: `/media/${src}`, width: info.width, height: info.height };
     return Response.json({ image: result, background: kind === "cover" ? await edge(picture) : undefined });
   } catch (error) {

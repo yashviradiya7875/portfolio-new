@@ -81,7 +81,17 @@ Three models come from Sketchfab, all under CC BY 4.0: "Vintage Leica Camera" by
 
 ## Deploy
 
-The admin panel writes files, so the website needs a server with Node.js 20.9 or newer and a disk that keeps them, for example a VPS or a Node.js hosting plan. **Vercel and Netlify do not keep written files**: the website would run there, but the panel could not save.
+### Vercel
+
+The website runs on Vercel. A disk there forgets everything, so the panel saves to a private Blob store instead (`src/content/files.ts`). It does so as soon as a store is connected to the project.
+
+- Publish a change in the code: `npx vercel deploy --prod` in this folder. `.vercelignore` keeps source photos, models and the login file on this computer.
+- **Texts and pictures are edited at `/admin` of the live website.** After the first save there, the live content is in the store, and `content/site.json` in this folder is only the starting point. Deploying never overwrites it. A panel opened on localhost changes only this computer.
+- Copy the live content back: `npx vercel blob get site.json --access private --output content/site.json`.
+- Forgotten login: `npm run admin:login`, then `npx vercel blob put content/private/account.json --access private --pathname private/account.json --allow-overwrite`. It works within five minutes.
+- The address in links, sitemap and share cards follows the production domain of the Vercel project, not the field in the panel.
+
+### A server of your own
 
 1. Copy the project without `node_modules` and `.next`, then run `npm ci`, `npm run build` and `npm start`.
 2. Run `npm run admin:login` on the server.

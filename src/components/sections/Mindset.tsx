@@ -6,8 +6,8 @@ import { Thought } from "../ui/Thought";
 
 const thoughts = ["observe", "question", "experiment"] as const;
 
-export function Mindset() {
-  const { mindset, chapters } = getContent();
+export async function Mindset() {
+  const { mindset, chapters } = await getContent();
   return (
     <section
       id="mindset"

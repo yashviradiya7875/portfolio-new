@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { blankEntry, type Field, type Fields } from "@/content/schema";
 import type { Picture } from "@/content/types";
+import { shrink } from "./shrink";
 
 type Entry = Record<string, unknown>;
 type Of<T extends Field["type"]> = Extract<Field, { type: T }>;
@@ -243,11 +244,12 @@ function ImageInput({ field, value, onChange, onSibling }: Props<Of<"image">>) {
     setBusy(true);
     try {
       const form = new FormData();
-      form.set("file", file);
+      form.set("file", await shrink(file));
       form.set("kind", field.kind);
       const response = await fetch("/admin/upload", { method: "POST", body: form });
-      const answer = await response.json();
-      if (!response.ok) throw new Error(answer.error);
+      const answer = await response.json().catch(() => ({}));
+      if (!response.ok || !answer.image)
+        throw new Error(answer.error ?? "The upload did not work. Try again.");
       const image = { ...answer.image, alt: "" };
       if (field.kind === "cover") onSibling?.({ cover: image, background: answer.background });
       else onChange(image);

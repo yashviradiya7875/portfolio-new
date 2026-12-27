@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { check } from "@/content/schema";
-import { listVersions, readContent, readVersion, writeContent } from "@/content/store";
+import { Outdated } from "@/content/files";
+import { readContent, readVersion, writeContent } from "@/content/store";
 import type { Content } from "@/content/types";
 import { changePassword, endSession, getUser, signIn } from "./account";
 
@@ -32,13 +33,9 @@ export async function save(input: unknown, revision: string): Promise<Saved> {
   const { content, problems } = check(input);
   if (problems.length) return { ok: false, problems };
   const job = writing.then(async (): Promise<Saved> => {
-    if (readContent().revision !== revision)
-      return {
-        ok: false,
-        problems: ["The content was changed in another window. Reload this page to get the latest version."],
-      };
-    const saved = await writeContent(content);
-    return { ok: true, content, revision: saved, versions: await listVersions() };
+    const current = await readContent();
+    if (current.revision !== revision) throw new Outdated();
+    return { ok: true, content, ...(await writeContent(content, current.stored)) };
   });
   writing = job.catch(() => {});
   try {
@@ -51,8 +48,18 @@ export async function save(input: unknown, revision: string): Promise<Saved> {
     }
     return result;
   } catch (error) {
+    if (error instanceof Outdated)
+      return {
+        ok: false,
+        problems: ["The content was changed in another window. Reload this page to get the latest version."],
+      };
     console.error("Saving failed:", error);
-    return { ok: false, problems: ["The server could not write the file. Is the content folder writable?"] };
+    return {
+      ok: false,
+      problems: [
+        "The server could not save this. Your changes are still on this page, so try again in a moment.",
+      ],
+    };
   }
 }
 

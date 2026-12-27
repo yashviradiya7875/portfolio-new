@@ -2,8 +2,8 @@ import { getContent } from "@/content/store";
 import { ChapterLabel } from "../ui/ChapterLabel";
 import { Reel } from "../work/Reel";
 
-export function Experiments() {
-  const { works, shown, chapters } = getContent();
+export async function Experiments() {
+  const { works, shown, chapters } = await getContent();
   return (
     <section id="work" data-chapter="work" aria-labelledby="work-title" className="relative pt-[22vh]">
       <div className="shell grid gap-y-10 pb-[12vh] lg:grid-cols-12 lg:pb-[6vh]">

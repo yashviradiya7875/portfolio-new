@@ -2,8 +2,8 @@ import { getContent } from "@/content/store";
 import { Lines } from "../ui/Lines";
 import { ChapterLabel } from "../ui/ChapterLabel";
 
-export function NextChapter() {
-  const { next, chapters } = getContent();
+export async function NextChapter() {
+  const { next, chapters } = await getContent();
   return (
     <section id="next" data-chapter="next" aria-labelledby="next-title" className="shell relative pt-[34vh]">
       <ChapterLabel id="next" label={chapters.next} />

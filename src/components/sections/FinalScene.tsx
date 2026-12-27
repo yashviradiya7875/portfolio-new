@@ -7,8 +7,8 @@ import { Lines } from "../ui/Lines";
 import { Magnetic } from "../ui/Magnetic";
 import { TransitionLink } from "../ui/TransitionLink";
 
-export function FinalScene() {
-  const { site, socials, contact } = getContent();
+export async function FinalScene() {
+  const { site, socials, contact } = await getContent();
   return (
     <section
       id="contact"

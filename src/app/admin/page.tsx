@@ -8,6 +8,6 @@ export const dynamic = "force-dynamic";
 export default async function AdminPage() {
   const user = await getUser();
   if (!user) return <Login ready={Boolean(await getAccount())} />;
-  const { content, revision } = readContent();
+  const { content, revision } = await readContent();
   return <Editor user={user} initial={content} revision={revision} versions={await listVersions()} />;
 }

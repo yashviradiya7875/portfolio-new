@@ -7,8 +7,8 @@ import { Cursor } from "./ui/Cursor";
 import { RouteCurtain } from "./ui/RouteCurtain";
 
 /** Everything that surrounds a page of the website. */
-export function SiteShell({ children }: { children: ReactNode }) {
-  const { site, search, socials, menu, chapters, shown, world } = getContent();
+export async function SiteShell({ children }: { children: ReactNode }) {
+  const { site, search, socials, menu, chapters, shown, world } = await getContent();
   const person = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",

@@ -3,8 +3,8 @@ import { Lines } from "../ui/Lines";
 import { Poster } from "../ui/Poster";
 import { Magnetic } from "../ui/Magnetic";
 
-export function Hero() {
-  const { hero, site } = getContent();
+export async function Hero() {
+  const { hero, site } = await getContent();
   return (
     <section
       id="intro"

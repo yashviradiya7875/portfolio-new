@@ -13,8 +13,8 @@ import { getContent } from "@/content/store";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-export default function Home() {
-  const { site, craft, chapters } = getContent();
+export default async function Home() {
+  const { site, craft, chapters } = await getContent();
   return (
     <>
       <Preloader name={site.name} line={site.loader} />

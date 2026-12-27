@@ -16,8 +16,8 @@ const serif = localFont({
   display: "swap",
 });
 
-export function World() {
-  const { world, chapters } = getContent();
+export async function World() {
+  const { world, chapters } = await getContent();
   return (
     <section
       id="world"

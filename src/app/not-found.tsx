@@ -2,8 +2,8 @@ import { SiteShell } from "@/components/SiteShell";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { getContent } from "@/content/store";
 
-export default function NotFound() {
-  const { missing } = getContent();
+export default async function NotFound() {
+  const { missing } = await getContent();
   return (
     <SiteShell>
       <main id="content" className="shell flex min-h-svh flex-col justify-end pb-[10vh]">

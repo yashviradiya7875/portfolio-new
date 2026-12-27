@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Read while running, so they have to travel with the server code.
+  outputFileTracingIncludes: { "/**": ["./content/site.json"], "/media/*": ["./content/media/*"] },
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],

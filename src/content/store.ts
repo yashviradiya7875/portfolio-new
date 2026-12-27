@@ -1,60 +1,53 @@
-import { createHash, randomBytes } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { mkdir, readdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
-import path from "node:path";
+import { createHash } from "node:crypto";
 import { cache } from "react";
+import { listStored, readStored, removeStored, type Stored, writeStored } from "./files";
 import { check } from "./schema";
 import type { Content, ShownProject } from "./types";
 
-/** Server only. Everything the panel can change lives in this folder. */
-const ROOT = process.env.CONTENT_DIR
-  ? path.resolve(/* turbopackIgnore: true */ process.env.CONTENT_DIR)
-  : path.join(/* turbopackIgnore: true */ process.cwd(), "content");
-const FILE = path.join(ROOT, "site.json");
-export const MEDIA = path.join(ROOT, "media");
-/** Login and earlier versions. Never served, never committed. */
-export const PRIVATE = path.join(ROOT, "private");
-const HISTORY = path.join(PRIVATE, "history");
+/** Server only. Reads and writes everything the panel can change. */
+const FILE = "site.json";
+/** Earlier versions. "private" is never served and never committed. */
+const HISTORY = "private/history";
 const KEEP = 30;
 
-const revision = (raw: string) => createHash("sha256").update(raw).digest("hex").slice(0, 16);
+const revision = (raw: string | Buffer) => createHash("sha256").update(raw).digest("hex").slice(0, 16);
 
-export function readContent() {
-  const raw = readFileSync(FILE, "utf8");
-  return { content: check(JSON.parse(raw)).content, revision: revision(raw) };
+export async function readContent() {
+  const stored = await readStored(FILE);
+  if (!stored) throw new Error("content/site.json is missing.");
+  return {
+    content: check(JSON.parse(stored.data.toString("utf8"))).content,
+    revision: revision(stored.data),
+    stored,
+  };
 }
 
 /** The content of the page being rendered. */
-export const getContent = cache((): Content & { shown: ShownProject[]; cases: ShownProject[] } => {
-  const { content } = readContent();
-  const shown = content.projects.filter((p): p is ShownProject => !p.hidden && Boolean(p.cover && p.title));
-  return { ...content, shown, cases: shown.filter((p) => p.story.length > 0) };
-});
+export const getContent = cache(
+  async (): Promise<Content & { shown: ShownProject[]; cases: ShownProject[] }> => {
+    const { content } = await readContent();
+    const shown = content.projects.filter((p): p is ShownProject => !p.hidden && Boolean(p.cover && p.title));
+    // Vercel knows the address of the website, also after a domain is added.
+    const address = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    const search = address ? { ...content.search, url: `https://${address}` } : content.search;
+    return { ...content, search, shown, cases: shown.filter((p) => p.story.length > 0) };
+  },
+);
 
-/** Written beside the target first, so a crash never leaves half a file. */
-export async function writeSafely(file: string, data: string) {
-  await mkdir(path.dirname(file), { recursive: true });
-  const draft = `${file}.${randomBytes(4).toString("hex")}.tmp`;
-  await writeFile(draft, data, { mode: 0o600 });
-  await rename(draft, file);
-}
-
-export async function writeContent(content: Content) {
-  if (existsSync(FILE)) {
-    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-    await writeSafely(path.join(HISTORY, `${stamp}.json`), await readFile(FILE, "utf8"));
-    const old = (await listVersions()).slice(KEEP);
-    await Promise.all(old.map((name) => unlink(path.join(HISTORY, `${name}.json`)).catch(() => {})));
-  }
+/** `before` is what is being replaced. It stays available as an earlier version. */
+export async function writeContent(content: Content, before: Stored) {
   const raw = `${JSON.stringify(content, null, 2)}\n`;
-  await writeSafely(FILE, raw);
-  return revision(raw);
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  await writeStored(`${HISTORY}/${stamp}.json`, before.data);
+  await writeStored(FILE, raw, before);
+  const all = await listVersions();
+  await removeStored(all.slice(KEEP).map((name) => `${HISTORY}/${name}.json`)).catch(() => {});
+  return { revision: revision(raw), versions: all.slice(0, KEEP) };
 }
 
 /** Newest first. */
 export async function listVersions() {
-  const names = await readdir(HISTORY).catch(() => [] as string[]);
-  return names
+  return (await listStored(HISTORY))
     .filter((n) => /^[\dTZ-]+\.json$/.test(n))
     .map((n) => n.slice(0, -5))
     .sort()
@@ -63,6 +56,6 @@ export async function listVersions() {
 
 export async function readVersion(name: string) {
   if (!/^[\dTZ-]+$/.test(name)) return null;
-  const raw = await readFile(path.join(HISTORY, `${name}.json`), "utf8").catch(() => null);
-  return raw ? check(JSON.parse(raw)).content : null;
+  const stored = await readStored(`${HISTORY}/${name}.json`);
+  return stored ? check(JSON.parse(stored.data.toString("utf8"))).content : null;
 }

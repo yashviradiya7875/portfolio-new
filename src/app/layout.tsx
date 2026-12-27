@@ -5,8 +5,8 @@ import type { ReactNode } from "react";
 import { getContent } from "@/content/store";
 import "./globals.css";
 
-export function generateMetadata(): Metadata {
-  const { site, search } = getContent();
+export async function generateMetadata(): Promise<Metadata> {
+  const { site, search } = await getContent();
   const images = search.image
     ? [
         {

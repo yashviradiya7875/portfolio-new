@@ -9,8 +9,8 @@ import { Lines } from "../ui/Lines";
  * Every version is a sheet that lands on the ones before it. Their top edges
  * stay in view, so the last version visibly stands on all the others.
  */
-export function Journey() {
-  const { journey, chapters } = getContent();
+export async function Journey() {
+  const { journey, chapters } = await getContent();
   const { milestones } = journey;
   return (
     <section

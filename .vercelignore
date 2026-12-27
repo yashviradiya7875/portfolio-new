@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+.env*
+*.tsbuildinfo
+# The login and earlier versions never leave this computer with the code.
+content/private
+# Sources the website is made from. It only needs the finished files.
+scripts
+src/assets/*/
